@@ -8,6 +8,7 @@ var view := "34"
 var hdri := "kloofendal_48d_partly_cloudy"
 var zoom := 1.0
 var spacing := 1.6
+var pose := ""
 
 func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
@@ -16,6 +17,7 @@ func _ready() -> void:
 		elif a.begins_with("--hdri="): hdri = a.get_slice("=", 1)
 		elif a.begins_with("--zoom="): zoom = float(a.get_slice("=", 1))
 		elif a.begins_with("--spacing="): spacing = float(a.get_slice("=", 1))
+		elif a.begins_with("--pose="): pose = a.get_slice("=", 1)
 	var env := Environment.new()
 	var sky := Sky.new()
 	var pm := PanoramaSkyMaterial.new()
@@ -77,6 +79,8 @@ func _ready() -> void:
 		inst.position.x = x
 		x += spacing
 		MatLib.apply(inst)
+		if pose == "teste":
+			_test_pose(inst)
 		var bb := _aabb(inst, Transform3D.IDENTITY)
 		aabb = bb if first else aabb.merge(bb)
 		first = false
@@ -90,6 +94,8 @@ func _ready() -> void:
 	match view:
 		"frente": dir = Vector3(0, 0.12, -1)
 		"lado": dir = Vector3(1, 0.1, 0)
+		"esq": dir = Vector3(-1, 0.1, 0)
+		"costas": dir = Vector3(0, 0.12, 1)
 		"tras": dir = Vector3(-0.5, 0.2, 0.85)
 		"cima": dir = Vector3(0.4, 0.9, -0.5)
 		"rosto": dir = Vector3(0.35, 0.1, -1); dist *= 0.5; c.y = aabb.position.y + aabb.size.y * 0.78
@@ -112,3 +118,22 @@ func _aabb(n: Node, xf: Transform3D) -> AABB:
 			out = b if not has else out.merge(b)
 			has = true
 	return out
+
+
+## Pose de teste do esqueleto: braços no ar, cabeça a rodar, uma perna à frente.
+func _test_pose(n: Node) -> void:
+	for c in n.find_children("*", "Skeleton3D", true, false):
+		var sk := c as Skeleton3D
+		var q := func(axis: Vector3, a: float) -> Quaternion: return Quaternion(axis.normalized(), a)
+		var set_rot := func(b: String, r: Quaternion) -> void:
+			var i := sk.find_bone(b)
+			if i >= 0:
+				sk.set_bone_pose_rotation(i, sk.get_bone_rest(i).basis.get_rotation_quaternion() * r)
+		set_rot.call("upper_arm.L", q.call(Vector3(0, 0, 1), -1.3))
+		set_rot.call("upper_arm.R", q.call(Vector3(0, 0, 1), 1.3))
+		set_rot.call("forearm.L", q.call(Vector3(1, 0, 0), 0.8))
+		set_rot.call("head", q.call(Vector3(0, 1, 0), 0.5))
+		set_rot.call("thigh.L", q.call(Vector3(1, 0, 0), -0.6))
+		set_rot.call("shin.L", q.call(Vector3(1, 0, 0), 0.6))
+		set_rot.call("tail", q.call(Vector3(1, 0, 0), 0.4))
+		set_rot.call("wing.R", q.call(Vector3(0, 0, 1), 0.6))

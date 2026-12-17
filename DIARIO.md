@@ -4,6 +4,7 @@
 > (`ITM_KART_REMAKE_PROMPT.md`, que o Augusto anexa ao chat). Atualizar no fim de cada alteração.
 
 ## Estado atual (2026-12-17)
+- **Agora:** ver "NOVO ALVO DE ESTILO" abaixo. Nada de .exe até o estilo estar decidido (pedido dele).
 - **Fase 0: feita.** Godot 4.8-stable, projeto criado, .exe "olá mundo" exportado (cubo 3D a rodar).
 - **.exe confirmado no Windows pelo Augusto (17/12, 16:36):** abre e mostra a cena igual à captura do lavapipe.
 - **Fase 1: Augusto escolheu a direção A "Brinquedo Solar" (17/12 17:29)** para o piloto e o kart de prova. Pediu: refazer karts e pilotos do zero, corpos corretos (nada de peças coladas com formas óbvias), muitos polígonos não faz mal, **cada kart único** (pode mudar as ideias dos karts para melhores). Vai mandar texturas do Poly Haven.
@@ -93,7 +94,25 @@ pip install bpy --break-system-packages  # Blender 5.3 em Python
   manchas azul-claro, espinho amarelo, garras azul-claro. Ver os outros pilotos no original (`ITMElencoHD.cs`) antes de os fazer.
 - Próximo: novo método para pilotos (Blender, peças com bevel + atlas pintado por código + caras em textura).
 
-## Pilotos v2 (17/12 noite) — à espera da opinião do Augusto
+## NOVO ALVO DE ESTILO (17/12 20:50) — LER PRIMEIRO
+- O Augusto **rejeitou o estilo "fofinho"** (v3/v4): "parece muito o original". Quer um remake a sério como nas duas
+  imagens que mandou (geradas no ChatGPT, guardadas fora do repositório em `build/ficha/alvo_v5_*.png`):
+  proporções de herói (~4 cabeças, pernas e braços compridos), pelo com textura, cabedal gasto, costuras e dobras,
+  ténis detalhados, poses com atitude (braços cruzados, mão na anca). Personagens e acessórios do original mantêm-se.
+- Este nível (pelo, tecido, dobras) **não sai de peças procedurais** em Python: precisa de escultura/texturas pintadas
+  ou de geração imagem→3D (TRELLIS, Hunyuan3D…), que aqui está bloqueada pela rede (HuggingFace dá 403). Decidir com ele.
+- Ele vai gerar as fichas novas no ChatGPT a partir das **fichas dos 33 pilotos originais** que lhe mandei em ZIP
+  (`tools/assets/ficha_original.py` + `compor_fichas.py`; o .PNG Guy ficou de fora porque no original é só uma imagem).
+
+## Pilotos v4 (17/12 20:00–20:45) — feitos e testados, mas estilo rejeitado
+- `tools/toy/ficha.py` + `ficha_build.py <nome>`: os 5 pilotos copiados da ficha fofinha (`build/ficha/alvo.png`),
+  ~1 m de altura, 43–78 mil triângulos, e uma folha de comparação lado a lado em `/tmp/cmp_<nome>.jpg` (8 s por piloto).
+- **Esqueleto que funciona** (fica para os próximos): `toy.py` tem `with T.on("osso"):` e `export(..., bones=...)`.
+  Cada peça fica 100 % num osso (peças rígidas = nada estica nem rasga). 16 ossos humanoides + cauda/asas.
+- Teste automático: `godot --headless --path . -s tests/test_pilotos.gd` → verifica esqueleto, ossos, ligação das
+  malhas e pesos; resultado a 17/12: **0 erros**. `lab/viewer.gd -- --pose=teste` mostra uma pose para ver a olho.
+
+## Pilotos v2 (17/12 noite) — substituídos pelos v4
 - `tools/sdf/chars2.py` (o `build.py` usa-o por defeito; `ITM_STYLE=1` volta ao v1). Formas robustas, cabeça ~40 %,
   mãos/pés grandes, ~37 mil triângulos, gradiente pintado + oclusão nos vértices.
 - **Cara pintada por shader** (`shaders/face.gdshader`): olhos (branco+pupila, botão preto, feliz ^^), pálpebra
@@ -117,5 +136,7 @@ pip install bpy --break-system-packages  # Blender 5.3 em Python
 ## Registo
 - **2026-12-17** — F0: Godot 4.8 + templates; projeto; cena `scenes/boot/hello.tscn`; .exe exportado (104 MB, 37 MB em ZIP).
   F1: laboratório `lab/style_lab.gd` (pista oval, deserto, kart e piloto de teste do Blender), 3 direções renderizadas.
+- **2026-12-17 (noite)** — v3 (peças em Blender) e v4 (cópia da ficha fofinha, com esqueleto e teste 0 erros);
+  Augusto mudou o alvo para o estilo "remake a sério"; fichas de 4 vistas dos 33 pilotos originais em ZIP.
 - **2026-12-17 (tarde)** — Godot confirmado; skills/agentes em `.claude/`; 28 texturas e 6 HDRIs do Poly Haven
   convertidos; pipeline SDF; 5 pilotos + 3 karts de teste no estilo A.
