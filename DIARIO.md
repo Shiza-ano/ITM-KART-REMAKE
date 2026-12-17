@@ -104,6 +104,17 @@ pip install bpy --break-system-packages  # Blender 5.3 em Python
 - Ele vai gerar as fichas novas no ChatGPT a partir das **fichas dos 33 pilotos originais** que lhe mandei em ZIP
   (`tools/assets/ficha_original.py` + `compor_fichas.py`; o .PNG Guy ficou de fora porque no original é só uma imagem).
 
+## Modelos Hunyuan3D pintados por zonas (17/12 21:40)
+- O Augusto gerou os 5 pilotos no hy3d.dev (vêm sem cor, 20 mil faces, Gavião virado para +X). Originais fora do repo.
+- Método que ele pediu: **separar as cores da ficha e pintar zona a zona, com limites** (nada de colar a imagem).
+  `tools/hy3d/paint_zonas_tex.py <nome> <glb> <ficha> <caixas.json> <saída>`: paleta por piloto (cor final + tons de
+  sombra da mesma zona, hex tirados da ficha), cada texel vota na zona pelas vistas frente/lado/costas (encaixe pela
+  silhueta, oclusão, cos^24), manchas < 220 texels removidas, textura de cores lisas (filtro "Closest").
+- Dino: placas amarelas novas no dorso e na cauda (peças à parte). Coxinha: saia de blocos da parte de trás apagada e
+  trocada por um anel de 22 blocos brancos iguais. O Gavião fica pior porque a forma gerada (penas grandes atrás)
+  não bate com a ficha.
+- Versões antigas (por projeção da imagem) em `paint.py` e por face em `paint_zonas.py` — não usar.
+
 ## Pilotos v4 (17/12 20:00–20:45) — feitos e testados, mas estilo rejeitado
 - `tools/toy/ficha.py` + `ficha_build.py <nome>`: os 5 pilotos copiados da ficha fofinha (`build/ficha/alvo.png`),
   ~1 m de altura, 43–78 mil triângulos, e uma folha de comparação lado a lado em `/tmp/cmp_<nome>.jpg` (8 s por piloto).
