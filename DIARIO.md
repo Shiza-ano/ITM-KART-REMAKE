@@ -1,0 +1,63 @@
+# DIÁRIO — ITM Kart Remake (Godot 4)
+
+> Contexto para qualquer sessão nova do Claude. **Lê isto primeiro**, depois `docs/` e o briefing
+> (`ITM_KART_REMAKE_PROMPT.md`, que o Augusto anexa ao chat). Atualizar no fim de cada alteração.
+
+## Estado atual (2026-12-17)
+- **Fase 0: feita.** Godot 4.8-stable, projeto criado, .exe "olá mundo" exportado (cubo 3D a rodar).
+- **Fase 1: à espera do Augusto.** Tabela de traços e 3 direções com renders em `docs/DIRECOES_VISUAIS.md`.
+  Falta: ele escolher A, B, C ou uma mistura → escrever `docs/ESTILO.md` e começar a fase 2.
+- **Push para o GitHub:** a sessão de 17/12 **não conseguiu fazer push** (a app Claude do GitHub não está instalada
+  na conta/organização `Shiza-ano`). Os commits ficaram locais e o Augusto recebeu um ZIP com o repositório.
+  Se o repositório remoto estiver vazio, pede-lhe esse ZIP (ou que instale a app e repete o push).
+
+## Decisões em vigor
+| Decisão | Valor | Porquê |
+|---|---|---|
+| Motor | Godot **4.8-stable**, Forward+ | Versão estável mais recente a 17/12/2026 |
+| Linguagem | GDScript com tipos | Briefing §5.2 |
+| Identificadores | inglês; textos do jogo em PT-PT (CSV de tradução a partir da fase 6) | Briefing §5.1 |
+| Pastas | `scenes/`, `scripts/`, `shaders/`, `art/`, `assets/fonts/`, `lab/` (só testes), `tools/` (scripts Blender e render), `docs/`, `tests/` | |
+| Export | preset "Windows Desktop", PCK embutido no .exe, exclui `lab/ tools/ tests/ docs/ shots/ art/proto/` | |
+| Modelos 3D | Blender 5.3 por Python (`pip install bpy`) → `.glb` → Godot. Materiais por **nome** (`paint`, `skin`, `cap`…) e o estilo aplica-os no Godot | Sem modelador humano |
+| Fontes | OFL, de `github.com/google/fonts` (Lilita One, Bangers, Fredoka). Licença em `assets/fonts/OFL.txt` | |
+
+## Ambiente (refazer numa sessão nova, ~3 min)
+```bash
+V=4.8-stable
+curl -sLO https://github.com/godotengine/godot/releases/download/$V/Godot_v${V}_linux.x86_64.zip && unzip -o Godot_*.zip
+ln -sf $PWD/Godot_v${V}_linux.x86_64 /usr/local/bin/godot
+curl -sL -o t.tpz https://github.com/godotengine/godot/releases/download/$V/Godot_v${V}_export_templates.tpz
+D=~/.local/share/godot/export_templates/4.8.stable; mkdir -p $D
+unzip -joq t.tpz 'templates/windows_*x86_64*' 'templates/version.txt' -d $D && rm t.tpz
+apt-get install -y mesa-vulkan-drivers   # Vulkan por software (lavapipe) para ver o Forward+
+pip install bpy --break-system-packages  # Blender 5.3 em Python
+```
+- Ver o jogo: `VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.json xvfb-run -a godot --path . --rendering-driver vulkan --write-movie shots/f.png --fixed-fps 30 --quit-after 8 <cena>` (~9 s por frame a 1280×720).
+- Exportar: `godot --headless --path . --export-release "Windows Desktop" build/ITM_Kart.exe`
+- Testar os dados exportados: `godot --headless --path . --export-pack "Windows Desktop" build/t.pck && godot --headless --main-pack build/t.pck --quit-after 120`
+- **Wine não funciona** neste ambiente (crasha até com `cmd /c echo`). O .exe em si não pode ser corrido aqui; testa-se o PCK.
+- Referências: `git clone --depth 1 --filter=blob:none --no-checkout -b online https://github.com/Shiza-ano/ITM-KART-V0 v0`
+  e sparse-checkout dos `.cs`/`.py`. Skills: `git clone --depth 1 https://github.com/gamedev-skills/awesome-gamedev-agent-skills skills`.
+
+## Plano (fases do briefing §8) e tarefas
+- [x] F0 Preparação
+- [ ] F1 Estilo — escolha do Augusto → `docs/ESTILO.md`
+- [ ] F2 Condução — kart físico (decidir: RigidBody3D vs. raycast-vehicle próprio; **propor ao Augusto**), drift 3 cores,
+      salto+truques, vácuo, câmara, comando, HUD mínimo, bot de teste headless (volta completa, tempo estável)
+- [ ] F3 Pilotos (24 + 9 skins + 6 versões) e karts (24 × 5 níveis), seleção, pesos, 24 poderes
+- [ ] F4 Itens (11, pesos §7.3) e 7 bots
+- [ ] F5 Pistas: Porto e Colégio de Gaia primeiro, depois as outras 16; obstáculos A-B
+- [ ] F6 Menus (menu principal tipo "capa": pilotos e karts em pose, com expressões — pedido EXTRA), garagem, história, Free Play, opções, save, admin
+- [ ] F7 Som (música do João Barroso, efeitos, vozes, motor com tom por rotações)
+- [ ] F8 Online (propor opções: ENet LAN / backend / relay próprio / WebRTC; a escola bloqueia UDP)
+- [ ] F9 Polimento, ZIP < 1 GB, requisitos medidos
+
+## Pedidos extra do Augusto (17/12)
+- Menu com personagens e karts em posições e expressões dinâmicas, ao estilo de uma capa ilustrada (karts no ar, caretas).
+- Dar mais vida às personagens: movimento, expressões, sons.
+- Fazer tudo até ao fim, uma fase de cada vez, sempre testado.
+
+## Registo
+- **2026-12-17** — F0: Godot 4.8 + templates; projeto; cena `scenes/boot/hello.tscn`; .exe exportado (104 MB, 37 MB em ZIP).
+  F1: laboratório `lab/style_lab.gd` (pista oval, deserto, kart e piloto de teste do Blender), 3 direções renderizadas.
