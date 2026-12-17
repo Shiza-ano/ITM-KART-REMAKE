@@ -82,7 +82,18 @@ pip install bpy --break-system-packages  # Blender 5.3 em Python
 - Dar mais vida às personagens: movimento, expressões, sons.
 - Fazer tudo até ao fim, uma fase de cada vez, sempre testado.
 
-## Teste de modelos (17/12) — à espera da opinião do Augusto
+## Opinião do Augusto sobre o teste (17/12 19:10)
+- **Karts: aprovados** ("parecem bons"). Mantém-se o método SDF para os karts.
+- **Pilotos: reprovados** ("feios e assustadores", mistura realismo com jogo). Quer o estilo dos jogos de heróis
+  mobile que mandou como referência (5 modelos de estudo em `build/ref/`, FORA do repositório e do .exe; nunca copiar).
+  O que se aprendeu: 10–28 mil triângulos por personagem, peças separadas (cabeça, cabelo, chapéu, sobrancelhas),
+  formas robustas com arestas definidas (não "bolhas"), **cara pintada na textura** (olhos gráficos com contorno, sem
+  globos oculares), uma textura 1024² pintada à mão com sombras suaves, ~70–100 ossos.
+- **Dino tem de ter os acessórios do original:** boné amarelo com pala e botão, óculos de sol cor-de-rosa com hastes,
+  manchas azul-claro, espinho amarelo, garras azul-claro. Ver os outros pilotos no original (`ITMElencoHD.cs`) antes de os fazer.
+- Próximo: novo método para pilotos (Blender, peças com bevel + atlas pintado por código + caras em textura).
+
+## Teste de modelos (17/12) — pilotos reprovados, karts aprovados
 - 5 pilotos (corpos diferentes): Kuma (peluche), Dino (dinossauro), Gavião (ave), Coxinha (comida), Cria do Rio (base humana).
 - 3 karts: Barco Rabelo (Kuma ao leme de navio, espadela, pipas), Banana (polpa como banco, cascas como guarda-lamas),
   Nave Hover (4 almofadas de levitação, motores azuis). Folhas: `docs/img/teste_pilotos.jpg`, `docs/img/teste_karts.jpg`.
