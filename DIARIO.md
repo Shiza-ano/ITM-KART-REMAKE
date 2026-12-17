@@ -6,9 +6,10 @@
 ## Estado atual (2026-12-17)
 - **Fase 0: feita.** Godot 4.8-stable, projeto criado, .exe "olá mundo" exportado (cubo 3D a rodar).
 - **.exe confirmado no Windows pelo Augusto (17/12, 16:36):** abre e mostra a cena igual à captura do lavapipe.
-- **Fase 1: à espera do Augusto.** Tabela de traços e 3 direções com renders em `docs/DIRECOES_VISUAIS.md`.
+- **Fase 1: Augusto escolheu a direção A "Brinquedo Solar" (17/12 17:29)** para o piloto e o kart de prova. Pediu: refazer karts e pilotos do zero, corpos corretos (nada de peças coladas com formas óbvias), muitos polígonos não faz mal, **cada kart único** (pode mudar as ideias dos karts para melhores). Vai mandar texturas do Poly Haven.
+- (antigo) **Fase 1:** Tabela de traços e 3 direções com renders em `docs/DIRECOES_VISUAIS.md`.
   Falta: ele escolher A, B, C ou uma mistura → escrever `docs/ESTILO.md` e começar a fase 2.
-- **Push para o GitHub:** a sessão de 17/12 **não conseguiu fazer push** (a app Claude do GitHub não está instalada
+- **Push:** a partir de 17/12 17:29 o Augusto deu acesso à app Claude no GitHub. Antes disso, a sessão **não conseguiu fazer push** (a app Claude do GitHub não está instalada
   na conta/organização `Shiza-ano`). Os commits ficaram locais e o Augusto recebeu um ZIP com o repositório.
   Se o repositório remoto estiver vazio, pede-lhe esse ZIP (ou que instale a app e repete o push).
 
