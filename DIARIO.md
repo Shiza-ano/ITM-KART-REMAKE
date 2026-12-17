@@ -13,6 +13,15 @@
   Se o repositório remoto estiver vazio, pede-lhe esse ZIP (ou que instale a app e repete o push).
 
 ## Decisões em vigor
+- **17/12 17:22 — Augusto confirmou Godot** (perguntou pelo Unreal, mostrei os prós e contras e ficou Godot).
+- **O trabalho é todo feito neste ambiente na nuvem** (o Augusto não quer usar o Claude Code no PC). O jogo é sempre um .exe.
+- **Qualidade 3D:** os bonecos da fase 1 eram provas rápidas feitas com primitivas. O Augusto achou-os "AI slop" e com razão.
+  Daqui para a frente: malha base a sério (quads, loops na cara e nas articulações), shape keys para expressões,
+  rig com pesos, roupa e cabelo como peças próprias, texturas pintadas por bake (AO, curvatura, gradientes),
+  karts hard-surface com bevels, painéis e bake de normais. Primeiro 1 piloto e 1 kart para aprovação, depois os 24.
+  Bases CC0 (Poly Haven, Kenney, Quaternius) só se o Augusto liberar os domínios (estão bloqueados na rede, 403).
+- Skills: `.claude/skills/` (Godot e disciplinas + seleção "studio-*") e `.claude/agents/` (17 especialistas). Sem hooks.
+
 | Decisão | Valor | Porquê |
 |---|---|---|
 | Motor | Godot **4.8-stable**, Forward+ | Versão estável mais recente a 17/12/2026 |
