@@ -4,6 +4,18 @@ extends RefCounted
 ## "*_wood" madeira (textura Poly Haven); "*_glow" emissivo; tudo usa a oclusão cozida nas cores dos vértices.
 
 const EYE := preload("res://shaders/eye.gdshader")
+const FACE := preload("res://shaders/face.gdshader")
+static var faces := {}
+
+## Lê a descrição da cara (<modelo>.face.json) que vem ao lado do .glb.
+static func load_faces(glb_path: String) -> void:
+	var p := glb_path.replace(".glb", ".face.json")
+	if not FileAccess.file_exists(p):
+		return
+	var d = JSON.parse_string(FileAccess.get_file_as_string(p))
+	if d is Dictionary:
+		for k in d:
+			faces[k] = d[k]
 static var _cache := {}
 static var _noise_fine: NoiseTexture2D
 static var _noise_fabric: NoiseTexture2D
@@ -39,7 +51,28 @@ static func convert_mat(src: Material, vc: bool) -> Material:
 		return _cache[key]
 	var n := src.resource_name
 	var out: Material
-	if n.begins_with("eye_"):
+	if n.begins_with("face_") and faces.has(n):
+		var fm := ShaderMaterial.new()
+		fm.shader = FACE
+		var fd: Dictionary = faces[n]
+		for k in fd:
+			var v = fd[k]
+			if v is String:
+				fm.set_shader_parameter(k, Color(v))
+			elif v is Array and v.size() == 3:
+				fm.set_shader_parameter(k, Vector3(v[0], v[1], v[2]))
+			elif v is Array and v.size() == 4:
+				fm.set_shader_parameter(k, Vector4(v[0], v[1], v[2], v[3]))
+			elif v is Array and v.size() == 2:
+				fm.set_shader_parameter(k, Vector2(v[0], v[1]))
+			elif k in ["eye_style", "mouth_style"]:
+				fm.set_shader_parameter(k, int(v))
+			else:
+				fm.set_shader_parameter(k, float(v))
+		if src is StandardMaterial3D:
+			fm.set_shader_parameter("roughness", (src as StandardMaterial3D).roughness)
+		out = fm
+	elif n.begins_with("eye_"):
 		var sm := ShaderMaterial.new()
 		sm.shader = EYE
 		sm.set_shader_parameter("iris_color", Color(n.substr(4, 6)))
@@ -50,6 +83,9 @@ static func convert_mat(src: Material, vc: bool) -> Material:
 		m.rim_enabled = true
 		m.rim = 0.18
 		m.rim_tint = 0.5
+		if vc and not n.ends_with("_wood"):
+			m.diffuse_mode = BaseMaterial3D.DIFFUSE_LAMBERT_WRAP
+			m.rim = 0.3
 		if n == "vidro":
 			m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 			m.albedo_color.a = 0.28

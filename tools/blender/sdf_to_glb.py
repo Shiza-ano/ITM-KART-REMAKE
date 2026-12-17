@@ -127,6 +127,12 @@ if spec.get("ao", True):
         c = c.reshape(-1, 4)
         lo = spec.get("ao_floor", 0.45)
         c[:, :3] = lo + (1.0 - lo) * c[:, :3] ** 0.8
+        if spec.get("paint"):
+            co = np.zeros(len(ob.data.vertices) * 3, np.float32)
+            ob.data.vertices.foreach_get("co", co)
+            z = co.reshape(-1, 3)[:, 2]
+            g = np.clip((z - z.min()) / max(z.max() - z.min(), 1e-4), 0, 1)
+            c[:, :3] *= (0.8 + 0.2 * g)[:, None]
         c[:, 3] = 1.0
         attr.data.foreach_set("color", c.ravel())
         print("AO", ob.name, n)

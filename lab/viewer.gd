@@ -19,7 +19,7 @@ func _ready() -> void:
 	var env := Environment.new()
 	var sky := Sky.new()
 	var pm := PanoramaSkyMaterial.new()
-	pm.panorama = load("res://art/hdri/%s_2k.exr" % hdri)
+	pm.panorama = load("res://art/hdri/%s_2k.hdr" % hdri)
 	sky.sky_material = pm
 	env.background_mode = Environment.BG_COLOR
 	env.background_color = Color("d9d4cc")
@@ -70,6 +70,7 @@ func _ready() -> void:
 	var first := true
 	var x := -(model_paths.size() - 1) * spacing * 0.5
 	for p in model_paths:
+		MatLib.load_faces(p)
 		var scn: PackedScene = load(p)
 		var inst := scn.instantiate() as Node3D
 		add_child(inst)

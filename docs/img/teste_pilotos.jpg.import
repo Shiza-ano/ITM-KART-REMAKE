@@ -2,12 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c3111kc7i53mf"
-valid=false
+uid="uid://ftkpeyxgoadm"
+path="res://.godot/imported/teste_pilotos.jpg-66ee1d8e77f2bbe99a5d4d71cf9160f5.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
-source_file="res://art/hdri/kloofendal_43d_clear_2k.exr"
+source_file="res://docs/img/teste_pilotos.jpg"
+dest_files=["res://.godot/imported/teste_pilotos.jpg-66ee1d8e77f2bbe99a5d4d71cf9160f5.ctex"]
 
 [params]
 

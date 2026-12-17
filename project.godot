@@ -5,8 +5,8 @@ config_version=5
 
 config/name="ITM Kart"
 config/description="ITM Kart — remake em Godot 4"
-config/version="0.0.1"
-run/main_scene="res://scenes/boot/hello.tscn"
+config/version="0.1.0"
+run/main_scene="res://scenes/gallery/gallery.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")
 
 [display]

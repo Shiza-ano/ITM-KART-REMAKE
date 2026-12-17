@@ -2,12 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d0r50ewn33gii"
-valid=false
+uid="uid://digivnyaq0uio"
+path="res://.godot/imported/noga_2k.hdr-2c4e3efc841afa4fadc0c47a720c79f8.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
-source_file="res://art/hdri/noga_2k.exr"
+source_file="res://art/hdri/noga_2k.hdr"
+dest_files=["res://.godot/imported/noga_2k.hdr-2c4e3efc841afa4fadc0c47a720c79f8.ctex"]
 
 [params]
 

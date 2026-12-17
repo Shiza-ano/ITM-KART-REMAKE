@@ -2,12 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c64cd52a1lfw2"
-valid=false
+uid="uid://cg433gywndcdy"
+path="res://.godot/imported/kloofendal_48d_partly_cloudy_2k.hdr-744af25e77d9093107e51885e6f2138a.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
-source_file="res://art/hdri/zwartkops_straight_sunset_2k.exr"
+source_file="res://art/hdri/kloofendal_48d_partly_cloudy_2k.hdr"
+dest_files=["res://.godot/imported/kloofendal_48d_partly_cloudy_2k.hdr-744af25e77d9093107e51885e6f2138a.ctex"]
 
 [params]
 

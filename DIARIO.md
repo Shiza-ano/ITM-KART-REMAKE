@@ -93,6 +93,20 @@ pip install bpy --break-system-packages  # Blender 5.3 em Python
   manchas azul-claro, espinho amarelo, garras azul-claro. Ver os outros pilotos no original (`ITMElencoHD.cs`) antes de os fazer.
 - Próximo: novo método para pilotos (Blender, peças com bevel + atlas pintado por código + caras em textura).
 
+## Pilotos v2 (17/12 noite) — à espera da opinião do Augusto
+- `tools/sdf/chars2.py` (o `build.py` usa-o por defeito; `ITM_STYLE=1` volta ao v1). Formas robustas, cabeça ~40 %,
+  mãos/pés grandes, ~37 mil triângulos, gradiente pintado + oclusão nos vértices.
+- **Cara pintada por shader** (`shaders/face.gdshader`): olhos (branco+pupila, botão preto, feliz ^^), pálpebra
+  inclinada, sobrancelhas, boca (aberta com dentes e língua / linha / nada), bochechas. Os números de cada piloto
+  vão para `art/chars/<nome>.face.json` (centro e eixos da cabeça já em coordenadas do Godot) e o `mat_lib.gd` lê-os.
+  Expressões no jogo = mudar uniforms.
+- Dino com boné amarelo (pala + botão) e óculos de sol rosa, como no original.
+- **Galeria** `scenes/gallery/gallery.tscn` é a cena principal por agora (.exe v0.1.0, 168 MB, ZIP 98 MB):
+  8 itens, ←/→, arrastar, roda do rato, Espaço, Esc. `-- --item=N` abre num item (para capturas).
+- Export: exclui as texturas/HDRIs que a galeria não usa (ver `exclude_filter`); `*.json` incluído.
+- HDRIs passaram a `.hdr` (o Godot não lia os EXR comprimidos do Blender).
+- Referências de estudo (17 modelos de jogos de heróis) em `/home/claude/ref` e `build/ref/` — nunca no repositório.
+
 ## Teste de modelos (17/12) — pilotos reprovados, karts aprovados
 - 5 pilotos (corpos diferentes): Kuma (peluche), Dino (dinossauro), Gavião (ave), Coxinha (comida), Cria do Rio (base humana).
 - 3 karts: Barco Rabelo (Kuma ao leme de navio, espadela, pipas), Banana (polpa como banco, cascas como guarda-lamas),
