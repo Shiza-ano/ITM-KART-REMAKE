@@ -51,6 +51,19 @@ pip install bpy --break-system-packages  # Blender 5.3 em Python
 - Referências: `git clone --depth 1 --filter=blob:none --no-checkout -b online https://github.com/Shiza-ano/ITM-KART-V0 v0`
   e sparse-checkout dos `.cs`/`.py`. Skills: `git clone --depth 1 https://github.com/gamedev-skills/awesome-gamedev-agent-skills skills`.
 
+## Pipeline de modelos 3D (em vigor desde 17/12)
+- **Escultura por SDF** (`tools/sdf/`): formas com uniões suaves (como plasticina) e cortes (órbitas, boca, costuras);
+  uma **malha por material** (roupa por cima do corpo, bainhas limpas). `sdf.py` = núcleo, `rig.py` = esqueleto e IK
+  (de pé / a conduzir, o banco ajusta-se ao braço do piloto), `chars.py` = pilotos, `karts.py` = karts.
+- `python3 tools/sdf/build.py <nome> pe|kart:<kart> [voxel]` → `art/chars|karts/*.glb` (≈20–90 s). Pilotos a 3,5 mm,
+  karts a 6 mm (a 3,5 mm o Rabelo esgota os 7 GB de RAM).
+- `tools/blender/sdf_to_glb.py`: suaviza, reduz (≈160 mil triângulos por modelo), oclusão cozida nos vértices (Cycles).
+- No Godot, `scripts/core/mat_lib.gd` dá o acabamento por nome de material: `eye_<hex>` (shader de olho com íris),
+  `*_fur`, `*_fabric`, `*_wood|_rust|_leather` (texturas Poly Haven), `vidro`.
+- Ver: `tools/render_view.sh <glb,glb> 34|frente|lado|tras|rosto <out.png> [--spacing=0] [--zoom=2]`.
+- Texturas Poly Haven em `art/textures/polyhaven/` (22, 2K: albedo/normal/rough em JPG); HDRIs em `art/hdri/` (6, 2K EXR ZIP —
+  o Godot não lê EXR DWAA). Originais 4K ficam fora do repositório. Modelos Poly Haven (rochas, plantas) ainda por converter.
+
 ## Plano (fases do briefing §8) e tarefas
 - [x] F0 Preparação
 - [ ] F1 Estilo — escolha do Augusto → `docs/ESTILO.md`
@@ -69,6 +82,15 @@ pip install bpy --break-system-packages  # Blender 5.3 em Python
 - Dar mais vida às personagens: movimento, expressões, sons.
 - Fazer tudo até ao fim, uma fase de cada vez, sempre testado.
 
+## Teste de modelos (17/12) — à espera da opinião do Augusto
+- 5 pilotos (corpos diferentes): Kuma (peluche), Dino (dinossauro), Gavião (ave), Coxinha (comida), Cria do Rio (base humana).
+- 3 karts: Barco Rabelo (Kuma ao leme de navio, espadela, pipas), Banana (polpa como banco, cascas como guarda-lamas),
+  Nave Hover (4 almofadas de levitação, motores azuis). Folhas: `docs/img/teste_pilotos.jpg`, `docs/img/teste_karts.jpg`.
+- Ainda não têm rig/animação (as poses são esculpidas diretamente); expressões também. Próximo passo se aprovar: rig com
+  pesos automáticos + shape keys de expressão, e os restantes 19 pilotos / 21 karts.
+
 ## Registo
 - **2026-12-17** — F0: Godot 4.8 + templates; projeto; cena `scenes/boot/hello.tscn`; .exe exportado (104 MB, 37 MB em ZIP).
   F1: laboratório `lab/style_lab.gd` (pista oval, deserto, kart e piloto de teste do Blender), 3 direções renderizadas.
+- **2026-12-17 (tarde)** — Godot confirmado; skills/agentes em `.claude/`; 28 texturas e 6 HDRIs do Poly Haven
+  convertidos; pipeline SDF; 5 pilotos + 3 karts de teste no estilo A.
