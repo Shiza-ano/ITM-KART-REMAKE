@@ -115,6 +115,14 @@ pip install bpy --break-system-packages  # Blender 5.3 em Python
   não bate com a ficha.
 - Versões antigas (por projeção da imagem) em `paint.py` e por face em `paint_zonas.py` — não usar.
 
+
+## Kuma separado no Blender do Augusto via MCP (18/12)
+- Blender MCP (addon "MCP for Blender", porta 9876; `uvx blender-mcp` no claude_desktop_config.json da app MSIX). Ferramentas `mcp__remote-devices__blender__*`.
+- `tools/hy3d/refinar.py`: corte em grafo (PyMaxflow, Potts) sobre os votos das vistas; dobras côncavas custam menos (fronteiras ficam nas costuras). Regras: kimono não acima de z=0.30, nem nas mãos (|x|>0.45, z<-0.1) nem nos pés (z<-0.81; as calças acabam em z≈-0.79); escuro na cabeça só em z>0.4; faixa só em z∈[-0.70, 0.00].
+- Kuma final (lambda 4.5): pelo 7924, kimono 10044, faixa 1229, sobrancelhas 224, orelhas_dentro 73 + peças à mão (focinho 305, nariz 78, olhos 65+58).
+- Passagem das etiquetas: RLE pela ordem das faces do objeto original "olhoesquerdo.ply" (recarregado do .blend guardado), depois separate por material.
+- Falta: decote em V ainda serrilhado, restos brancos nos punhos e castanho nas pontas das mangas; depois Dino, Gavião, Coxinha, Cria.
+
 ## Pilotos v4 (17/12 20:00–20:45) — feitos e testados, mas estilo rejeitado
 - `tools/toy/ficha.py` + `ficha_build.py <nome>`: os 5 pilotos copiados da ficha fofinha (`build/ficha/alvo.png`),
   ~1 m de altura, 43–78 mil triângulos, e uma folha de comparação lado a lado em `/tmp/cmp_<nome>.jpg` (8 s por piloto).
