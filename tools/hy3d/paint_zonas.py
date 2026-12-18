@@ -192,7 +192,8 @@ PALETAS = {   # zona: [cor final, tons de sombra/luz da mesma zona tirados da fi
     "kuma": {"pelo": ["#b65032", "#9a4027", "#7b301f", "#591f16", "#d47553", "#815765"],
              "kimono": ["#e6e2ee", "#cdc5e5", "#aba1d1", "#847cbb", "#55549f"],
              "faixa_olhos": ["#1e1a34", "#190a13", "#3c3360"],
-             "focinho": ["#f0dccd", "#eba789"]},
+             "focinho": ["#f0dccd", "#eba789"],
+             "orelha": ["#c0374f", "#a8303f", "#d4687a", "#b23b4a"]},
     "dino": {"pele": ["#104fde", "#0637c2", "#042197", "#2567f3", "#357dfb", "#476cd9"],
              "barriga": ["#71a3ea"], "bone": ["#f4bd3d", "#e8a626", "#af6326", "#f8dd90"],
              "oculos": ["#e61977"], "escuro": ["#231031"], "boca": ["#6e294f"],
@@ -315,6 +316,8 @@ for vn, (row, hfun, dfun, todir) in views.items():
     np.add.at(votes, (np.where(good)[0], L[good]), w[good])
 label = np.argmax(votes, 1)
 known = votes.max(1) > 0
+if os.environ.get("DUMP_VOTES"):
+    np.savez(os.environ["DUMP_VOTES"], votes=votes, fc=fc, fn=fn, names=np.array(names_))
 
 # vizinhos por aresta
 adj = [[] for _ in range(len(fc))]
