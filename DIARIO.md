@@ -162,3 +162,9 @@ pip install bpy --break-system-packages  # Blender 5.3 em Python
   Augusto mudou o alvo para o estilo "remake a sério"; fichas de 4 vistas dos 33 pilotos originais em ZIP.
 - **2026-12-17 (tarde)** — Godot confirmado; skills/agentes em `.claude/`; 28 texturas e 6 HDRIs do Poly Haven
   convertidos; pipeline SDF; 5 pilotos + 3 karts de teste no estilo A.
+
+## Kuma modelado do zero (18/12)
+- `tools/modelos/kuma.py`: Kuma construído em código, peça a peça (esferas de quadrados, tubos por anéis, caixas redondas) com Subdivision + Solidify na roupa. Medidas tiradas do modelo hy3d (só como referência, nada copiado).
+- 36 objetos, 3981 faces base. Hierarquia: Kuma (raiz no chão) > corpo > cabeca > orelhas/focinho/nariz/boca/olhos/sobrancelhas/tufo; corpo > casaco > gola/mangas/faixa > nó > pontas; corpo > calcoes, braco_* > mao_*; Kuma > perna_* > pe_* > dedos_*. Pivôs nas articulações.
+- Coleção "Kuma_novo" no Blender do Augusto, a 1,5 m à direita do modelo antigo. Materiais Kuma_* (cores da paleta da ficha).
+- A seguir: esqueleto e pesos para emotes; depois os outros 4 pilotos com o mesmo sistema.
