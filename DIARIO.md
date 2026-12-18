@@ -121,7 +121,8 @@ pip install bpy --break-system-packages  # Blender 5.3 em Python
 - `tools/hy3d/refinar.py`: corte em grafo (PyMaxflow, Potts) sobre os votos das vistas; dobras côncavas custam menos (fronteiras ficam nas costuras). Regras: kimono não acima de z=0.30, nem nas mãos (|x|>0.45, z<-0.1) nem nos pés (z<-0.81; as calças acabam em z≈-0.79); escuro na cabeça só em z>0.4; faixa só em z∈[-0.70, 0.00].
 - Kuma final (lambda 4.5): pelo 7924, kimono 10044, faixa 1229, sobrancelhas 224, orelhas_dentro 73 + peças à mão (focinho 305, nariz 78, olhos 65+58).
 - Passagem das etiquetas: RLE pela ordem das faces do objeto original "olhoesquerdo.ply" (recarregado do .blend guardado), depois separate por material.
-- Falta: decote em V ainda serrilhado, restos brancos nos punhos e castanho nas pontas das mangas; depois Dino, Gavião, Coxinha, Cria.
+- 18/12 tarde: `tools/hy3d/partes.py` separa em 15 PARTES LÓGICAS (cabeça, orelhas dentro E/D, sobrancelhas E/D, peito, casaco, mangas E/D, faixa, calções, braços E/D, pernas E/D). Cada parte tem um núcleo seguro (cor + posição, encolhido 2 anéis, decidido em conjunto com a face gémea espelhada) e o resto é corte mínimo em que as dobras côncavas são quase grátis (0.03) — os cortes caem nas costuras. Entrada: rótulos de cor de refinar.py SEM a regra das mãos ("9,-0.1,-0.81,0.4"). Aplicado no Blender do Augusto (peças com material próprio, kuma_<parte>).
+- Falta (antigo): decote em V ainda serrilhado, restos brancos nos punhos e castanho nas pontas das mangas; depois Dino, Gavião, Coxinha, Cria.
 
 ## Pilotos v4 (17/12 20:00–20:45) — feitos e testados, mas estilo rejeitado
 - `tools/toy/ficha.py` + `ficha_build.py <nome>`: os 5 pilotos copiados da ficha fofinha (`build/ficha/alvo.png`),
