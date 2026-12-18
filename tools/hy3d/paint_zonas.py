@@ -247,6 +247,12 @@ def label_img(row):
 # ------------------------------------------------------------------ cor de cada face por votos das vistas
 bm = bmesh.new()
 bm.from_mesh(me)
+# o .glb vem com os vértices partidos (cada face com os seus): sem isto as faces não têm vizinhos e
+# o filtro de moda e a limpeza de ilhas não fazem nada -> bordas em dente de serra e pintas soltas
+nv0 = len(bm.verts)
+bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
+print("SOLDADOS", nv0, "->", len(bm.verts), "vértices")
+bm.to_mesh(me)
 bm.faces.ensure_lookup_table()
 fc = np.array([f.calc_center_median()[:] for f in bm.faces])
 fn = np.array([f.normal[:] for f in bm.faces])
@@ -351,7 +357,8 @@ for it in range(3):
                 if not seen[g] and label[g] == label[f0]:
                     seen[g] = True
                     stack.append(g)
-        if len(comp) < 40:
+        small_zone = any(k in names_[label[f0]] for k in ("olho", "escuro", "preto", "boca", "dentes", "faixa"))
+        if len(comp) < (25 if small_zone else int(os.environ.get("MIN_ILHA", "150"))):
             ring = [label[g] for f in comp for g in adj[f] if label[g] != label[f0]]
             if ring:
                 label[comp] = np.bincount(ring).argmax()
