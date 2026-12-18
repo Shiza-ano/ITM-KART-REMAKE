@@ -25,9 +25,11 @@ ob = [o for o in bpy.context.scene.objects if o.type == "MESH"][0]
 bpy.context.view_layer.objects.active = ob
 ob.select_set(True)
 bpy.ops.object.parent_clear(type="CLEAR_KEEP_TRANSFORM")
-if name == "gaviao":                       # este veio virado para +X; a frente dos outros é -Y
-    ob.rotation_euler = (0, 0, ob.rotation_euler.z - math.pi / 2)
 bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+if name == "gaviao":                       # este veio virado para +X (bico); a frente dos outros é -Y
+    ob.rotation_mode = "XYZ"   # o glTF vem em quaternião: sem isto a rotação era ignorada
+    ob.rotation_euler = (0, 0, -math.pi / 2)
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
 for o in list(bpy.context.scene.objects):
     if o != ob:
         bpy.data.objects.remove(o)

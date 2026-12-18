@@ -27,9 +27,11 @@ ob = [o for o in bpy.context.scene.objects if o.type == "MESH"][0]
 bpy.context.view_layer.objects.active = ob
 ob.select_set(True)
 bpy.ops.object.parent_clear(type="CLEAR_KEEP_TRANSFORM")
-if name == "gaviao":                       # este veio virado para +X; a frente dos outros é -Y
-    ob.rotation_euler = (0, 0, ob.rotation_euler.z - math.pi / 2)
 bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+if name == "gaviao":                       # este veio virado para +X (bico); a frente dos outros é -Y
+    ob.rotation_mode = "XYZ"   # o glTF vem em quaternião: sem isto a rotação era ignorada
+    ob.rotation_euler = (0, 0, -math.pi / 2)
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
 for o in list(bpy.context.scene.objects):
     if o != ob:
         bpy.data.objects.remove(o)
@@ -381,4 +383,40 @@ for o in extras:
     o.select_set(True)
 ob.name = name
 bpy.ops.export_scene.gltf(filepath=os.path.abspath(out), export_format="GLB", use_selection=True)
+# separar em peças: uma por zona de cor (mais as peças novas), com nomes, prontas para pintar no Blender
+bpy.ops.object.select_all(action="DESELECT")
+bpy.context.view_layer.objects.active = ob
+ob.select_set(True)
+bpy.ops.object.mode_set(mode="EDIT")
+bpy.ops.mesh.select_all(action="SELECT")
+bpy.ops.mesh.separate(type="MATERIAL")
+bpy.ops.object.mode_set(mode="OBJECT")
+for o in [o for o in bpy.context.scene.objects if o.type == "MESH" and o.data.materials]:
+    m = o.data.materials[0].name
+    if m.startswith(name + "_"):
+        o.name = o.data.name = m[len(name) + 1:]
+for o in extras:
+    base = o.data.materials[0].name if o.data.materials else o.name
+    o.name = o.data.name = base
+# juntar peças novas iguais (placas do Dino, blocos da saia) num só objeto cada
+from collections import defaultdict
+grp = defaultdict(list)
+for o in extras:
+    grp[o.data.materials[0].name].append(o)
+for k, objs in grp.items():
+    if len(objs) > 1:
+        bpy.ops.object.select_all(action="DESELECT")
+        for o in objs:
+            o.select_set(True)
+        bpy.context.view_layer.objects.active = objs[0]
+        bpy.ops.object.join()
+        objs[0].name = objs[0].data.name = k
+for o in bpy.context.scene.objects:
+    if o.type == "MESH":
+        bpy.context.view_layer.objects.active = o
+        bpy.ops.object.select_all(action="DESELECT")
+        o.select_set(True)
+        bpy.ops.object.origin_set(type="ORIGIN_GEOMETRY", center="BOUNDS")
+        print("PECA", name, o.name, len(o.data.polygons), "faces")
+bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(out).replace(".glb", ".blend"))
 print("PINTADO", name, "->", out)
