@@ -83,6 +83,19 @@ S = {  # núcleos seguros
     "braco_dir": core[0] & ~E & (ax > 0.45) & (z < -0.10) & (z > -0.55),
     "perna_esq": core[0] & E & (z < -0.86), "perna_dir": core[0] & ~E & (z < -0.86),
 }
+def dilate(mask, k):
+    m = mask.copy()
+    for _ in range(k):
+        m2 = m.copy()
+        for f in np.where(m)[0]:
+            m2[adj[f]] = True
+        m = m2
+    return m
+
+
+# à volta das sobrancelhas e do interior das orelhas a cabeça não tem núcleo: decide a forma (bordas do bloco)
+perto = dilate((c == 3) | (c == 4), 5)
+S["cabeca"] = S["cabeca"] & ~perto
 POS = {  # onde cada parte PODE existir (lógica do corpo)
     "cabeca": z > 0.08, "orelha_dentro_esq": (z > 0.70) & E, "orelha_dentro_dir": (z > 0.70) & ~E,
     "sobrancelha_esq": (z > 0.42) & E, "sobrancelha_dir": (z > 0.42) & ~E,
@@ -99,7 +112,7 @@ for k, n in enumerate(NOMES):
     D[~POS[n], k] = INF
     D[c != COR[k], k] += 0.15            # leve preferência pela cor da ficha
     for cc in range(5):                   # núcleo claro de outra cor: essa parte não o pode comer
-        if cc != COR[k]:
+        if cc != COR[k] and COR[k] not in (3, 4):   # (sobrancelhas e orelhas são finas: decide a forma)
             D[core[cc], k] += 3.0
 seed = -np.ones(F, int)
 for k, n in enumerate(NOMES):
@@ -182,5 +195,27 @@ for _ in range(4):
                 moved += len(comp)
     if not moved:
         break
+# alisar fronteiras: entre pares de partes vizinhas, uma face troca se a maioria dos vizinhos é da outra
+PARES = [("peito", "casaco"), ("cabeca", "peito"), ("faixa", "casaco"), ("faixa", "calcoes"), ("casaco", "calcoes"),
+         ("sobrancelha_esq", "cabeca"), ("sobrancelha_dir", "cabeca"), ("manga_esq", "casaco"), ("manga_dir", "casaco"),
+         ("braco_esq", "manga_esq"), ("braco_dir", "manga_dir"), ("perna_esq", "calcoes"), ("perna_dir", "calcoes")]
+par = {}
+for a_, b_ in PARES:
+    ia, ib = NOMES.index(a_), NOMES.index(b_)
+    par.setdefault(ia, set()).add(ib)
+    par.setdefault(ib, set()).add(ia)
+for it in range(8):
+    new = lab.copy()
+    for f in range(F):
+        if seed[f] >= 0:
+            continue
+        nb = [lab[h] for h in adj[f]]
+        for o_ in par.get(lab[f], ()):
+            if nb.count(o_) >= 2 and D[f, o_] < INF / 2:
+                new[f] = o_
+                break
+    if (new == lab).all():
+        break
+    lab = new
 print("PARTES", {n: int((lab == k).sum()) for k, n in enumerate(NOMES)})
 open(out, "w").write(",".join(map(str, lab)))

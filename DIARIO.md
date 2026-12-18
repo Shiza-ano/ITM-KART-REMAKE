@@ -122,6 +122,8 @@ pip install bpy --break-system-packages  # Blender 5.3 em Python
 - Kuma final (lambda 4.5): pelo 7924, kimono 10044, faixa 1229, sobrancelhas 224, orelhas_dentro 73 + peças à mão (focinho 305, nariz 78, olhos 65+58).
 - Passagem das etiquetas: RLE pela ordem das faces do objeto original "olhoesquerdo.ply" (recarregado do .blend guardado), depois separate por material.
 - 18/12 tarde: `tools/hy3d/partes.py` separa em 15 PARTES LÓGICAS (cabeça, orelhas dentro E/D, sobrancelhas E/D, peito, casaco, mangas E/D, faixa, calções, braços E/D, pernas E/D). Cada parte tem um núcleo seguro (cor + posição, encolhido 2 anéis, decidido em conjunto com a face gémea espelhada) e o resto é corte mínimo em que as dobras côncavas são quase grátis (0.03) — os cortes caem nas costuras. Entrada: rótulos de cor de refinar.py SEM a regra das mãos ("9,-0.1,-0.81,0.4"). Aplicado no Blender do Augusto (peças com material próprio, kuma_<parte>).
+- 18/12 12h: sobrancelhas e orelhas sem núcleo de cabeça à volta (5 anéis) → blocos inteiros; alisamento de fronteiras entre pares; normais suavizadas no Blender do Augusto a partir de uma cópia junta (arestas vivas >55°), para não haver riscas entre peças. Godot usa estas normais no glTF.
+- Problemas que só a retopologia resolve: bainhas esfarrapadas (calções, mangas), relevo irregular do hy3d, malha em triângulos que deforma mal em cotovelos/ombros nos emotes.
 - Falta (antigo): decote em V ainda serrilhado, restos brancos nos punhos e castanho nas pontas das mangas; depois Dino, Gavião, Coxinha, Cria.
 
 ## Pilotos v4 (17/12 20:00–20:45) — feitos e testados, mas estilo rejeitado
